@@ -1,8 +1,9 @@
 # Sorteio 🎯
 
 Web app de reserva de números (1 a 100) no estilo cartela de bingo. Cada número
-pertence a uma única pessoa (relação 1:1 imutável); apenas o administrador pode
-liberar uma reserva. Atualizações em tempo real entre todos os participantes.
+pertence a uma única pessoa numa relação 1:1 que o usuário não desfaz; só o
+administrador libera uma reserva. Todos os participantes veem as reservas em
+tempo real.
 
 **Stack:** React 18 + Vite · JavaScript puro · Tailwind CSS · Supabase · GitHub Pages
 
@@ -25,8 +26,8 @@ VITE_SUPABASE_ANON_KEY=<anon-key>
 
 > O `.env` é ignorado pelo git. Nunca o commite.
 >
-> A senha do admin **não** fica no `.env`: é guardada com hash no Supabase
-> (tabela `admin_settings`) e verificada pela função `verify_admin_password`.
+> A senha do admin não fica no `.env`. O Supabase a guarda com hash (tabela
+> `admin_settings`) e a função `verify_admin_password` a confere.
 
 ---
 
@@ -39,8 +40,8 @@ VITE_SUPABASE_ANON_KEY=<anon-key>
    função `verify_admin_password` e habilita o Realtime.
 3. Copie a **Project URL** e a **anon key** (Settings → API) para o seu `.env`.
 
-A regra 1:1 imutável é garantida **no servidor** pela função `claim_number`
-(só reserva números disponíveis), independente do cliente.
+A função `claim_number` aplica a regra 1:1 no próprio servidor: ela só reserva
+números livres, não importa o que o cliente envie.
 
 ---
 
@@ -52,7 +53,7 @@ A regra 1:1 imutável é garantida **no servidor** pela função `claim_number`
    - `VITE_SUPABASE_ANON_KEY`
 3. Em **Settings → Pages**, defina **Source: GitHub Actions**.
 4. O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builda
-   e publica automaticamente a cada push em `main`.
+   e publica a cada push em `main`.
 
 ---
 
@@ -63,10 +64,10 @@ A regra 1:1 imutável é garantida **no servidor** pela função `claim_number`
 | `/`       | Cartela de bingo + toggle para a tabela de relações  |
 | `/admin`  | Painel do administrador (sem link na Home; só por URL) |
 
-> ⚠️ A rota `/admin` não tem link no site — o acesso é só por URL direta. A senha
-> é verificada no servidor (`verify_admin_password`), mas isso **não** é
-> autenticação real (a função é callable por anon). Adequado a contextos
-> internos/de confiança. Para produção, migrar para Supabase Auth.
+> ⚠️ A rota `/admin` não tem link no site; você chega nela só pela URL direta.
+> O servidor confere a senha (`verify_admin_password`), mas isso não é
+> autenticação real, já que a função aceita chamadas anon. Serve para contextos
+> internos ou de confiança. Em produção, troque por Supabase Auth.
 
 ---
 
